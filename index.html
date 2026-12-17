@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Invito | Café de Especialidad & Pastelería Artesanal</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif elegante) y Poppins (Sans-serif limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de colores y tipografías personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosa: {
+                            suave: '#F7D9D9',
+                            pastel: '#F4C2C2',
+                            claro: '#FDF2F2'
+                        },
+                        crema: {
+                            blanco: '#FFFDFB',
+                            calido: '#FAF6F0'
+                        },
+                        cafe: {
+                            medio: '#6F4E37',
+                            oscuro: '#5C4033',
+                            profundo: '#3E2A21'
+                        },
+                        dorado: {
+                            claro: '#E6C96E',
+                            base: '#D4AF37',
+                            oscuro: '#C5A059'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para animaciones suaves y detalles dorados -->
+    <style>
+        body {
+            background-color: #FFFDFB;
+            color: #5C4033;
+        }
+        
+        /* Efecto de degradado dorado en textos o bordes */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #E6C96E 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
+            color: #FFFDFB;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #E6C96E 0%, #D4AF37 100%);
+        }
+
+        /* Clases para animación al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosa-pastel selection:text-cafe-oscuro">
+
+    <!-- ==========================================
+         1. HEADER / NAVBAR FIJO
+    =========================================== -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-crema-blanco/90 backdrop-blur-md border-b border-dorado-base/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo / Nombre -->
+                <a href="#inicio" class="flex items-center group">
+                    <!-- PEGA AQUÍ EL LINK PNG DE TU LOGO -->
+                    <img 
+                        src="https://placehold.co/220x80/transparent/5C4033?text=Te+Invito" 
+                        alt="Logo Te Invito" 
+                        class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        onerror="this.src='https://placehold.co/220x80/transparent/5C4033?text=Te+Invito'"
+                    >
+                </a>
+
+                <!-- Menú Escritorio -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-cafe-medio hover:text-dorado-base transition-colors">Inicio</a>
+                    <a href="#nosotros" class="text-sm font-medium text-cafe-medio hover:text-dorado-base transition-colors">Nosotros</a>
+                    <a href="#menu" class="text-sm font-medium text-cafe-medio hover:text-dorado-base transition-colors">Menú</a>
+                    <a href="#ubicacion" class="px-5 py-2.5 rounded-full border border-dorado-base text-cafe-oscuro text-sm font-medium hover:bg-rosa-claro transition-colors">
+                        Ubicación
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-cafe-oscuro hover:bg-rosa-claro transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-crema-blanco border-t border-dorado-base/20 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="block px-4 py-3 rounded-xl text-cafe-oscuro font-medium hover:bg-rosa-claro transition-colors">Inicio</a>
+            <a href="#nosotros" class="block px-4 py-3 rounded-xl text-cafe-oscuro font-medium hover:bg-rosa-claro transition-colors">Nosotros</a>
+            <a href="#menu" class="block px-4 py-3 rounded-xl text-cafe-oscuro font-medium hover:bg-rosa-claro transition-colors">Menú</a>
+            <a href="#ubicacion" class="block px-4 py-3 rounded-xl text-dorado-oscuro font-semibold bg-rosa-claro/60 border border-dorado-base/30">Ubicación y Mapa</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION
+    =========================================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-crema-calido">
+        <!-- Elementos decorativos pastel de fondo -->
+        <div class="absolute top-20 -left-24 w-96 h-96 bg-rosa-suave/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-96 h-96 bg-rosa-pastel/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crema-blanco border border-dorado-base/40 text-dorado-oscuro text-xs font-semibold uppercase tracking-widest mb-6 shadow-sm">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Bienvenidos a nuestro rincón</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-cafe-oscuro leading-tight mb-6">
+                        Te Invito<br>
+                        <span class="italic font-normal text-4xl sm:text-5xl lg:text-6xl text-cafe-medio">a pausar el tiempo</span>
+                    </h1>
+                    
+                    <p class="text-cafe-medio/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-light">
+                        Tu rincón favorito de café de especialidad y pastelería artesanal. Aromas que abrazan, sabores delicados y un espacio pensado para compartir buenos momentos.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#menu" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-full font-medium text-sm tracking-wide flex items-center justify-center gap-2 shadow-md">
+                            <span>Ver Menú</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#ubicacion" class="w-full sm:w-auto px-8 py-4 rounded-full font-medium text-sm tracking-wide text-cafe-oscuro border-2 border-dorado-base/60 hover:border-cafe-oscuro hover:bg-rosa-claro/50 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-dot text-dorado-base"></i>
+                            <span>Cómo llegar</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Visual / Tarjeta Estética -->
+                <div class="lg:col-span-6 reveal active">
+                    <div class="relative mx-auto max-w-md lg:max-w-lg">
+                        <!-- Marco dorado decorativo detrás -->
+                        <div class="absolute -inset-3 rounded-[2.5rem] border border-dorado-base/50 transform rotate-2"></div>
+                        
+                        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-crema-blanco bg-rosa-suave">
+                            <img 
+                                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" 
+                                alt="Taza de café artesanal en Te Invito" 
+                                class="w-full h-[400px] sm:h-[480px] object-cover"
+                                onerror="this.src='https://placehold.co/800x900/F7D9D9/5C4033?text=Cafe+Te+Invito'"
+                            >
+                            <!-- Etiqueta flotante -->
+                            <div class="absolute bottom-5 left-5 right-5 bg-crema-blanco/90 backdrop-blur-md p-4 rounded-2xl border border-dorado-base/30 flex items-center justify-between shadow-lg">
+                                <div>
+                                    <p class="font-serif font-bold text-cafe-oscuro text-lg">Hecho con amor</p>
+                                    <p class="text-xs text-cafe-medio">Granos seleccionados & horneado diario</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-rosa-suave flex items-center justify-center text-cafe-oscuro border border-dorado-base/40">
+                                    <i class="fa-solid fa-heart text-dorado-oscuro"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. SECCIÓN NOSOTROS
+    =========================================== -->
+    <section id="nosotros" class="py-20 lg:py-28 bg-crema-blanco relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-dorado-oscuro text-xs font-semibold uppercase tracking-[0.25em]">Nuestra Esencia</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cafe-oscuro mt-2 mb-4">Un espacio creado para disfrutar</h2>
+                <div class="w-20 h-0.5 bg-dorado-base mx-auto mb-6"></div>
+                <p class="text-cafe-medio/90 font-light leading-relaxed">
+                    En <strong class="font-medium text-cafe-oscuro">Te Invito</strong> creemos que las mejores charlas empiezan con una buena taza de café. Combinamos técnicas de barismo clásico con pastelería artesanal de receta casera.
+                </p>
+            </div>
+
+            <!-- Tarjetas de valores -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1 -->
+                <div class="reveal bg-crema-calido p-8 rounded-3xl border border-dorado-base/25 hover:border-dorado-base transition-all hover:-translate-y-1 text-center group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-rosa-claro border border-dorado-base/40 flex items-center justify-center text-dorado-oscuro text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cafe-oscuro mb-3">Café de Especialidad</h3>
+                    <p class="text-sm text-cafe-medio font-light leading-relaxed">
+                        Seleccionamos granos de tueste fresco para ofrecerte notas dulces, achocolatadas y un aroma inolvidable en cada taza.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="reveal bg-rosa-claro/60 p-8 rounded-3xl border border-dorado-base/30 hover:border-dorado-base transition-all hover:-translate-y-1 text-center group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-crema-blanco border border-dorado-base/40 flex items-center justify-center text-dorado-oscuro text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cafe-oscuro mb-3">Pastelería Artesanal</h3>
+                    <p class="text-sm text-cafe-medio font-light leading-relaxed">
+                        Tortas, macarons, croissants y budines horneados cada mañana con ingredientes reales y sin conservantes.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="reveal bg-crema-calido p-8 rounded-3xl border border-dorado-base/25 hover:border-dorado-base transition-all hover:-translate-y-1 text-center group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-rosa-claro border border-dorado-base/40 flex items-center justify-center text-dorado-oscuro text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cafe-oscuro mb-3">Ambiente Acogedor</h3>
+                    <p class="text-sm text-cafe-medio font-light leading-relaxed">
+                        Un rincón cálido en tonos pastel, música suave y atención cercana para que siempre te sientas como en casa.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. MENÚ DESTACADO
+    =========================================== -->
+    <section id="menu" class="py-20 lg:py-28 bg-rosa-claro/40 border-y border-dorado-base/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-dorado-oscuro text-xs font-semibold uppercase tracking-[0.25em]">Sabores que enamoran</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cafe-oscuro mt-2 mb-4">Nuestro Menú Destacado</h2>
+                <div class="w-20 h-0.5 bg-dorado-base mx-auto mb-4"></div>
+                <p class="text-cafe-medio/90 text-sm sm:text-base font-light">
+                    Algunas de nuestras creaciones más pedidas. <span class="italic">(Precios de ejemplo editables)</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Categoría 1: Café de Especialidad -->
+                <div class="reveal bg-crema-blanco p-8 rounded-3xl shadow-sm border border-dorado-base/30">
+                    <div class="flex items-center gap-3 pb-4 mb-6 border-b border-rosa-suave">
+                        <span class="w-10 h-10 rounded-full bg-rosa-claro flex items-center justify-center text-dorado-oscuro">
+                            <i class="fa-solid fa-mug-saucer"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-cafe-oscuro">Cafetería</h3>
+                    </div>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Latte Vainilla Dorada</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Doble espresso, leche cremosa y sirope casero de vainilla.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$3.200</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Cappuccino Italiano</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Espresso intenso con espuma sedosa y toque de cacao.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$2.900</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Iced Caramel Latte</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Café frío sobre hielo, leche y caramelo salado.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$3.500</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Infusión Rosa & Hibiscus</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Té artesanal en hebras con pétalos y frutos rojos.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$2.600</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoría 2: Pastelería Pastel / Artesanal -->
+                <div class="reveal bg-crema-blanco p-8 rounded-3xl shadow-sm border border-dorado-base/30">
+                    <div class="flex items-center gap-3 pb-4 mb-6 border-b border-rosa-suave">
+                        <span class="w-10 h-10 rounded-full bg-rosa-claro flex items-center justify-center text-dorado-oscuro">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-cafe-oscuro">Pastelería</h3>
+                    </div>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Red Velvet Suave</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Bizcochuelo aterciopelado con frosting de queso crema.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$4.500</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Cheesecake de Frutos Rojos</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Base crocante y mermelada artesanal de estación.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$4.800</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Macarons x3</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Sabores a elección: rosa, pistacho, chocolate blanco o frambuesa.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$3.900</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Croissant de Almendras</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Hojaldre francés relleno con crema pastelera de almendras.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$3.100</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoría 3: Desayunos y Meriendas -->
+                <div class="reveal bg-crema-blanco p-8 rounded-3xl shadow-sm border border-dorado-base/30">
+                    <div class="flex items-center gap-3 pb-4 mb-6 border-b border-rosa-suave">
+                        <span class="w-10 h-10 rounded-full bg-rosa-claro flex items-center justify-center text-dorado-oscuro">
+                            <i class="fa-solid fa-bread-slice"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-cafe-oscuro">Meriendas</h3>
+                    </div>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Combo "Te Invito"</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Infusión grande + 2 medialunas + porción de budín.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$5.900</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Avocado Toast</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Pan de masa madre, palta cremosa, huevo poché y semillas.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$5.400</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Waffle Dulce</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Con dulce de leche artesanal, frutillas y lluvia de azúcar impalpable.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$4.900</span>
+                        </li>
+                        <li class="flex justify-between items-start gap-4">
+                            <div>
+                                <h4 class="font-medium text-cafe-oscuro">Tostado de Campo</h4>
+                                <p class="text-xs text-cafe-medio/80 font-light">Jamón cocido natural, queso danbo y manteca en pan casero.</p>
+                            </div>
+                            <span class="font-serif font-bold text-dorado-oscuro whitespace-nowrap">$4.200</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. SECCIÓN DE UBICACIÓN Y MAPA INTERACTIVO
+    =========================================== -->
+    <section id="ubicacion" class="py-20 lg:py-28 bg-crema-blanco">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-dorado-oscuro text-xs font-semibold uppercase tracking-[0.25em]">Visítanos</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cafe-oscuro mt-2 mb-4">¿Dónde encontrarnos?</h2>
+                <div class="w-20 h-0.5 bg-dorado-base mx-auto mb-4"></div>
+                <p class="text-cafe-medio/90 font-light">
+                    Te esperamos con el café recién hecho. Toca el botón dorado para abrir la ruta directa en tu celular.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Tarjeta de Información -->
+                <div class="lg:col-span-5 bg-crema-calido p-8 sm:p-10 rounded-3xl border border-dorado-base/30 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-cafe-oscuro mb-2">Te Invito Café</h3>
+                            <p class="text-sm text-cafe-medio font-light">Tu pausa favorita de todos los días.</p>
+                        </div>
+
+                        <div class="space-y-5">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-4">
+                                <span class="w-10 h-10 rounded-xl bg-rosa-claro border border-dorado-base/30 flex items-center justify-center text-dorado-oscuro shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                                <div>
+                                    <h4 class="font-semibold text-cafe-oscuro text-sm">Dirección</h4>
+                                    <!-- CONFIGURA TU DIRECCIÓN EN TEXTO AQUÍ -->
+                                    <p class="text-sm text-cafe-medio font-light">Av. Principal 123, Centro (Reemplazar por tu calle)</p>
+                                </div>
+                            </div>
+
+                            <!-- Horarios -->
+                            <div class="flex items-start gap-4">
+                                <span class="w-10 h-10 rounded-xl bg-rosa-claro border border-dorado-base/30 flex items-center justify-center text-dorado-oscuro shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </span>
+                                <div>
+                                    <h4 class="font-semibold text-cafe-oscuro text-sm">Horarios de Atención</h4>
+                                    <p class="text-sm text-cafe-medio font-light">Lunes a Viernes: 08:00 a 20:30 hs</p>
+                                    <p class="text-sm text-cafe-medio font-light">Sábados y Domingos: 09:00 a 21:00 hs</p>
+                                </div>
+                            </div>
+
+                            <!-- Contacto / Instagram -->
+                            <div class="flex items-start gap-4">
+                                <span class="w-10 h-10 rounded-xl bg-rosa-claro border border-dorado-base/30 flex items-center justify-center text-dorado-oscuro shrink-0">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </span>
+                                <div>
+                                    <h4 class="font-semibold text-cafe-oscuro text-sm">Seguinos & Reservas</h4>
+                                    <p class="text-sm text-cafe-medio font-light">@teinvito.cafe</p>
+                                    <p class="text-sm text-cafe-medio font-light">+54 9 11 1234-5678</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- =====================================================
+                         CONFIGURA TU UBICACIÓN AQUÍ (BOTÓN CÓMO LLEGAR)
+                         Reemplaza el enlace dentro de href="..." por el enlace
+                         de Google Maps de tu cafetería (ej: https://maps.app.goo.gl/...)
+                    ====================================================== -->
+                    <div class="mt-10 pt-6 border-t border-dorado-base/20">
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=-27.5744,-60.7153" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="btn-gold w-full py-4 px-6 rounded-2xl font-medium text-sm sm:text-base flex items-center justify-center gap-3 shadow-md"
+                        >
+                            <i class="fa-solid fa-diamond-turn-right text-lg"></i>
+                            <span>Cómo llegar en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloque del Mapa Interactivo -->
+                <div class="lg:col-span-7 relative rounded-3xl overflow-hidden shadow-md border-2 border-dorado-base/30 min-h-[380px] bg-rosa-claro/40">
+                    <!-- =====================================================
+                         CONFIGURA TU UBICACIÓN AQUÍ (MAPA INTEGRADO)
+                         Reemplaza el contenido de src="..." por el código
+                         que te da Google Maps en: Compartir -> Insertar un mapa
+                    ====================================================== -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56691.50089460951!2d-60.7501122!3d-27.5744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9446c7273b27e07f%3A0x1a0b742a9d2c71a!2sVilla%20%C3%81ngela%2C%20Chaco!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                        class="w-full h-full min-h-[380px] border-0"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa de ubicación de Cafetería Te Invito"
+                    ></iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. FOOTER ELEGANTE
+    =========================================== -->
+    <footer class="bg-cafe-oscuro text-crema-calido border-t-4 border-dorado-base">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                
+                <div class="flex flex-col items-center md:items-start">
+                    <!-- PEGA AQUÍ EL LINK PNG DE TU LOGO -->
+                    <img 
+                        src="https://placehold.co/220x80/transparent/FFFDFB?text=Te+Invito" 
+                        alt="Logo Te Invito" 
+                        class="h-12 w-auto object-contain"
+                        onerror="this.src='https://placehold.co/220x80/transparent/FFFDFB?text=Te+Invito'"
+                    >
+                    <p class="text-crema-calido/70 text-xs mt-2 font-light tracking-widest uppercase">
+                        Café de Especialidad & Pastelería Artesanal
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#inicio" aria-label="Instagram" class="w-10 h-10 rounded-full border border-dorado-base/40 flex items-center justify-center text-dorado-claro hover:bg-dorado-base hover:text-cafe-oscuro transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#inicio" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-dorado-base/40 flex items-center justify-center text-dorado-claro hover:bg-dorado-base hover:text-cafe-oscuro transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#ubicacion" aria-label="Ubicación" class="w-10 h-10 rounded-full border border-dorado-base/40 flex items-center justify-center text-dorado-claro hover:bg-dorado-base hover:text-cafe-oscuro transition-colors">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </a>
+                </div>
+
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-crema-calido/10 text-center text-xs text-crema-calido/60 font-light">
+                &copy; 2026 Cafetería Te Invito. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT PARA MENÚ MÓVIL Y ANIMACIONES
+    =========================================== -->
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al tocar un enlace
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Animación suave al hacer scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
