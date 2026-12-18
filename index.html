@@ -88,6 +88,16 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Animación suave para el texto cambiante del título */
+        .phrase-transition {
+            display: inline-block;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .phrase-out {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-rosa-pastel selection:text-cafe-oscuro">
@@ -156,7 +166,7 @@
                     
                     <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-cafe-oscuro leading-tight mb-6">
                         Te Invito<br>
-                        <span class="italic font-normal text-4xl sm:text-5xl lg:text-6xl text-cafe-medio">a pausar el tiempo</span>
+                        <span id="rotating-phrase" class="phrase-transition italic font-normal text-4xl sm:text-5xl lg:text-6xl text-cafe-medio">a pausar el tiempo</span>
                     </h1>
                     
                     <p class="text-cafe-medio/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-light">
@@ -584,6 +594,37 @@
         document.querySelectorAll('.reveal').forEach(el => {
             observer.observe(el);
         });
+
+        // Rotación animada de 15 frases en el título principal (cada 1 segundo)
+        const phrases = [
+            "a pausar el tiempo",
+            "a un café de distancia",
+            "a despertar tus sentidos",
+            "a saborear el momento",
+            "a una dulce pausa",
+            "a compartir sonrisas",
+            "a endulzar tu día",
+            "a tomar un respiro",
+            "a un aroma que abraza",
+            "a charlas sin prisa",
+            "a tu rincón favorito",
+            "a perder la noción del reloj",
+            "a brindar con un buen café",
+            "a disfrutar cada sorbo",
+            "a sentirte como en casa"
+        ];
+
+        const phraseElement = document.getElementById('rotating-phrase');
+        let currentIndex = 0;
+
+        setInterval(() => {
+            phraseElement.classList.add('phrase-out');
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % phrases.length;
+                phraseElement.textContent = phrases[currentIndex];
+                phraseElement.classList.remove('phrase-out');
+            }, 250);
+        }, 1000);
     </script>
 </body>
 </html>
